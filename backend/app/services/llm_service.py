@@ -1,190 +1,526 @@
 import asyncio
 import random
-from typing import Optional
-from backend.app.config import settings
-from backend.app.models.schemas import (
-    AbnormalBehavior,
-    SemanticAnalysis,
+import time
+import logging
+from typing import Optional, Dict, Any, Tuple
+from dataclasses import dataclass, field
+from datetime import datetime
+from openai import AsyncOpenAI, APIError, APIConnectionError, RateLimitError, AuthenticationError
+
+from backend.app.config import (
+    llm_config,
+    BEHAVIOR_TEMPLATES,
+    get_behavior_template,
+    get_default_template,
+    validate_behavior_type,
+    VALID_RISK_LEVELS,
+    DEFAULT_FALLBACK_BEHAVIOR,
     RiskLevel
 )
+from backend.app.models.schemas import (
+    AbnormalBehavior,
+    SemanticAnalysis
+)
+from backend.app.utils.json_utils import (
+    parse_semantic_analysis_response,
+    JsonParseResult,
+    try_parse_json
+)
+from backend.app.utils.retry_utils import (
+    RetryStats,
+    AsyncRateLimiter,
+    ErrorTracker,
+    CircuitBreaker,
+    global_retry_stats,
+    global_rate_limiter,
+    global_error_tracker,
+    global_circuit_breaker
+)
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class LLMServiceStats:
+    total_requests: int = 0
+    successful_requests: int = 0
+    failed_requests: int = 0
+    template_fallbacks: int = 0
+    total_latency_ms: float = 0.0
+    requests_by_behavior: Dict[str, int] = field(default_factory=dict)
+    errors_by_type: Dict[str, int] = field(default_factory=dict)
+    
+    def record_request(
+        self,
+        success: bool,
+        behavior_id: str,
+        latency_ms: float,
+        used_template: bool = False,
+        error_type: Optional[str] = None
+    ):
+        self.total_requests += 1
+        self.total_latency_ms += latency_ms
+        
+        if success:
+            self.successful_requests += 1
+        else:
+            self.failed_requests += 1
+        
+        if used_template:
+            self.template_fallbacks += 1
+        
+        self.requests_by_behavior[behavior_id] = self.requests_by_behavior.get(behavior_id, 0) + 1
+        
+        if error_type:
+            self.errors_by_type[error_type] = self.errors_by_type.get(error_type, 0) + 1
+    
+    @property
+    def average_latency_ms(self) -> float:
+        if self.total_requests == 0:
+            return 0.0
+        return self.total_latency_ms / self.total_requests
+    
+    @property
+    def success_rate(self) -> float:
+        if self.total_requests == 0:
+            return 1.0
+        return self.successful_requests / self.total_requests
+    
+    def get_summary(self) -> Dict[str, Any]:
+        return {
+            "total_requests": self.total_requests,
+            "successful_requests": self.successful_requests,
+            "failed_requests": self.failed_requests,
+            "template_fallbacks": self.template_fallbacks,
+            "success_rate_pct": round(self.success_rate * 100, 2),
+            "average_latency_ms": round(self.average_latency_ms, 2),
+            "requests_by_behavior": self.requests_by_behavior.copy(),
+            "errors_by_type": self.errors_by_type.copy()
+        }
 
 
 class LLMService:
-    def __init__(self):
-        self._behavior_templates = {
-            "fighting": {
-                "risk_description": "检测到多人暴力冲突行为，存在严重安全隐患，可能造成人员受伤。",
-                "suggested_actions": [
-                    "立即通知安保人员前往现场处置",
-                    "通过监控系统实时跟踪事态发展",
-                    "联系学校领导和医护人员准备",
-                    "保存完整监控录像作为证据"
+    def __init__(
+        self,
+        config=None,
+        rate_limiter: Optional[AsyncRateLimiter] = None,
+        error_tracker: Optional[ErrorTracker] = None,
+        circuit_breaker: Optional[CircuitBreaker] = None
+    ):
+        self._config = config or llm_config
+        self._client: Optional[AsyncOpenAI] = None
+        self._initialized = False
+        self._client_initialized = False
+        
+        self._stats = LLMServiceStats()
+        self._rate_limiter = rate_limiter or global_rate_limiter
+        self._error_tracker = error_tracker or global_error_tracker
+        self._circuit_breaker = circuit_breaker or global_circuit_breaker
+        
+        self._validate_config()
+        self._init_client()
+        
+        logger.info(
+            f"LLMService initialized. "
+            f"Model: {self._config.model}, "
+            f"API configured: {self._config.is_configured()}, "
+            f"Fallback enabled: {self._config.fallback_to_template}"
+        )
+    
+    def _validate_config(self) -> None:
+        validation = self._config.validate()
+        
+        if not validation["valid"]:
+            for error in validation["errors"]:
+                logger.error(f"LLM Config Error: {error}")
+            
+            if self._config.fallback_to_template:
+                logger.warning("LLM config invalid, falling back to template mode")
+            else:
+                raise ValueError(f"LLM configuration invalid: {validation['errors']}")
+        
+        for warning in validation.get("warnings", []):
+            logger.warning(f"LLM Config Warning: {warning}")
+    
+    def _init_client(self) -> None:
+        if not self._config.is_configured():
+            logger.info("LLM API key not configured, using template-only mode")
+            self._client_initialized = False
+            return
+        
+        try:
+            client_kwargs = self._config.get_client_kwargs()
+            self._client = AsyncOpenAI(**client_kwargs)
+            self._client_initialized = True
+            self._initialized = True
+            logger.info(f"OpenAI client initialized with model: {self._config.model}")
+            
+        except Exception as e:
+            logger.error(f"Failed to initialize OpenAI client: {e}")
+            if self._config.fallback_to_template:
+                logger.warning("Will use template fallback for all requests")
+                self._client_initialized = False
+            else:
+                raise
+    
+    def _validate_input(
+        self,
+        behavior: AbnormalBehavior
+    ) -> Tuple[bool, str]:
+        if behavior is None:
+            return False, "AbnormalBehavior cannot be None"
+        
+        if not behavior.behavior_id:
+            return False, "behavior_id cannot be empty"
+        
+        if not validate_behavior_type(behavior.behavior_id):
+            logger.warning(
+                f"Unknown behavior type: {behavior.behavior_id}, "
+                f"will use default template"
+            )
+        
+        if behavior.risk_level not in VALID_RISK_LEVELS:
+            logger.warning(
+                f"Invalid risk_level: {behavior.risk_level}, "
+                f"valid levels: {VALID_RISK_LEVELS}"
+            )
+        
+        if behavior.confidence < 0 or behavior.confidence > 1:
+            logger.warning(
+                f"Confidence {behavior.confidence} outside normal range [0, 1]"
+            )
+        
+        return True, ""
+    
+    def _generate_from_template(
+        self,
+        behavior: AbnormalBehavior
+    ) -> SemanticAnalysis:
+        start_time = time.time()
+        
+        template = get_behavior_template(behavior.behavior_id)
+        if template is None:
+            template = get_default_template()
+            logger.warning(
+                f"No template found for behavior '{behavior.behavior_id}', "
+                f"using default: {template.behavior_id}"
+            )
+        
+        location = behavior.location or "监控区域"
+        person_count = len(behavior.involved_persons)
+        
+        try:
+            summary = template.get_summary(location, person_count)
+        except Exception as e:
+            logger.error(f"Error generating summary from template: {e}")
+            summary = f"在{location}区域检测到{behavior.behavior_name}行为。"
+        
+        latency_ms = (time.time() - start_time) * 1000
+        
+        self._stats.record_request(
+            success=True,
+            behavior_id=behavior.behavior_id,
+            latency_ms=latency_ms,
+            used_template=True
+        )
+        
+        result = SemanticAnalysis(
+            risk_level=RiskLevel(behavior.risk_level),
+            risk_description=template.risk_description,
+            suggested_actions=template.suggested_actions.copy(),
+            event_summary=summary,
+            raw_analysis=None
+        )
+        
+        logger.debug(
+            f"Template analysis completed for {behavior.behavior_id} "
+            f"in {latency_ms:.2f}ms"
+        )
+        
+        return result
+    
+    async def _call_api_with_retry(
+        self,
+        behavior: AbnormalBehavior,
+        max_retries: Optional[int] = None
+    ) -> SemanticAnalysis:
+        max_retries = max_retries if max_retries is not None else self._config.max_retries
+        base_wait = self._config.retry_base_wait
+        
+        last_exception: Optional[Exception] = None
+        
+        for attempt in range(max_retries + 1):
+            try:
+                can_execute, circuit_reason = await self._circuit_breaker.can_execute()
+                if not can_execute:
+                    logger.warning(f"Circuit breaker open: {circuit_reason}")
+                    raise ConnectionError(circuit_reason)
+                
+                can_acquire, rate_reason = await self._rate_limiter.acquire()
+                if not can_acquire:
+                    logger.warning(f"Rate limit exceeded: {rate_reason}")
+                    if attempt < max_retries:
+                        wait_time = base_wait * (2 ** attempt)
+                        logger.info(f"Waiting {wait_time:.1f}s before retry {attempt + 1}")
+                        await asyncio.sleep(wait_time)
+                        continue
+                    else:
+                        raise RateLimitError(
+                            message=rate_reason,
+                            body=None,
+                            response=None
+                        )
+                
+                return await self._execute_api_call(behavior)
+                
+            except AuthenticationError as e:
+                last_exception = e
+                logger.error(f"Authentication failed (attempt {attempt + 1}): {e}")
+                await self._error_tracker.record_error(e, {"attempt": attempt})
+                await self._circuit_breaker.record_failure(e)
+                break
+                
+            except RateLimitError as e:
+                last_exception = e
+                logger.warning(f"Rate limit error (attempt {attempt + 1}): {e}")
+                await self._error_tracker.record_error(e, {"attempt": attempt})
+                
+                if attempt < max_retries:
+                    wait_time = base_wait * (2 ** attempt)
+                    logger.info(f"Rate limited, waiting {wait_time:.1f}s before retry")
+                    await asyncio.sleep(wait_time)
+                else:
+                    await self._circuit_breaker.record_failure(e)
+                    
+            except (APIConnectionError, APIError) as e:
+                last_exception = e
+                logger.error(f"API error (attempt {attempt + 1}/{max_retries + 1}): {e}")
+                await self._error_tracker.record_error(e, {"attempt": attempt})
+                
+                if attempt < max_retries:
+                    wait_time = base_wait * (2 ** attempt)
+                    logger.info(f"Retrying in {wait_time:.1f}s...")
+                    await asyncio.sleep(wait_time)
+                else:
+                    await self._circuit_breaker.record_failure(e)
+                    
+            except Exception as e:
+                last_exception = e
+                logger.error(f"Unexpected error (attempt {attempt + 1}): {e}")
+                await self._error_tracker.record_error(e, {"attempt": attempt})
+                await self._circuit_breaker.record_failure(e)
+                break
+        
+        if self._config.fallback_to_template:
+            logger.warning(
+                f"All {max_retries + 1} API attempts failed. "
+                f"Falling back to template analysis. Last error: {last_exception}"
+            )
+            return self._generate_from_template(behavior)
+        
+        raise RuntimeError(
+            f"LLM API call failed after {max_retries + 1} attempts. "
+            f"Last error: {last_exception}"
+        ) from last_exception
+    
+    def _build_prompt(self, behavior: AbnormalBehavior) -> str:
+        location = behavior.location or "未知"
+        person_count = len(behavior.involved_persons)
+        
+        prompt = f"""你是一个专业的校园安全监控AI分析师。请分析以下异常行为检测结果：
+
+行为ID：{behavior.behavior_id}
+行为类型：{behavior.behavior_name}
+风险等级：{behavior.risk_level} (1=低风险, 2=中风险, 3=高风险)
+检测置信度：{behavior.confidence:.1%}
+涉及人数：{person_count}
+检测位置：{location}
+行为描述：{behavior.description}
+
+请以严格的JSON格式返回以下信息，不要包含任何其他文字：
+{{
+    "risk_level": 1-3的整数(请根据实际情况评估，可以与输入不同),
+    "risk_description": "详细的风险描述，20-50字",
+    "suggested_actions": ["具体建议措施1", "具体建议措施2", "具体建议措施3", "具体建议措施4"],
+    "event_summary": "对事件的自然语言描述，30-80字，包含位置和涉及人数"
+}}
+
+重要要求：
+1. 只返回JSON格式，不要有Markdown代码块标记
+2. 所有字段都是必需的
+3. suggested_actions必须是字符串数组，包含4项具体建议
+4. risk_level必须是1、2或3的整数"""
+        
+        return prompt
+    
+    async def _execute_api_call(
+        self,
+        behavior: AbnormalBehavior
+    ) -> SemanticAnalysis:
+        if not self._client_initialized or self._client is None:
+            raise RuntimeError("OpenAI client not initialized")
+        
+        start_time = time.time()
+        
+        prompt = self._build_prompt(behavior)
+        
+        completion_kwargs = self._config.get_completion_kwargs()
+        
+        try:
+            response = await self._client.chat.completions.create(
+                messages=[
+                    {
+                        "role": "system",
+                        "content": self._config.system_prompt
+                    },
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
                 ],
-                "summaries": [
-                    "监控画面显示{}区域有{}名学生发生肢体冲突，动作剧烈，疑似斗殴行为。",
-                    "在{}监测到多人聚集并发生推搡、打斗动作，检测系统已自动识别为追逐斗殴行为。",
-                    "{}区域检测到异常激烈的肢体接触，根据动作特征判定为斗殴行为，风险等级高。"
-                ]
-            },
-            "climbing": {
-                "risk_description": "检测到人员攀爬危险区域，可能存在坠落风险，属于违规行为。",
-                "suggested_actions": [
-                    "通过广播警告攀爬人员停止危险行为",
-                    "通知安保人员前往劝导和制止",
-                    "检查该区域安全防护设施是否完善",
-                    "记录事件并进行安全警示教育"
-                ],
-                "summaries": [
-                    "在{}区域检测到有人正在攀爬围栏/墙体，属于违规攀爬行为，存在坠落危险。",
-                    "监控系统识别到人员在{}进行攀爬动作，该区域禁止攀爬，存在安全隐患。",
-                    "{}区域检测到攀爬行为，人员正在翻越障碍物，已触发违规告警。"
-                ]
-            },
-            "weapon": {
-                "risk_description": "检测到人员携带疑似危险物品，可能对他人安全构成威胁。",
-                "suggested_actions": [
-                    "密切监控携带物品人员的动向",
-                    "通知安保人员携带装备前往核查",
-                    "提醒周围人员注意安全",
-                    "准备应急处置预案"
-                ],
-                "summaries": [
-                    "在{}区域检测到人员携带疑似危险物品（刀具/棍棒），系统判定为高风险行为。",
-                    "监控识别到人员在{}持有可疑物品，形状特征符合危险物品类型。",
-                    "{}区域检测到危险物品携带行为，相关人员正在移动，请立即核查。"
-                ]
-            },
-            "running": {
-                "risk_description": "检测到人员异常奔跑，可能存在紧急情况或追逐行为。",
-                "suggested_actions": [
-                    "观察奔跑人员的去向和原因",
-                    "检查是否有其他异常情况伴随",
-                    "必要时通知安保人员关注",
-                    "记录事件以便后续分析"
-                ],
-                "summaries": [
-                    "在{}区域检测到人员快速奔跑，行为异常，可能存在紧急情况。",
-                    "监控系统识别到{}区域有人以异常速度移动，疑似紧急奔跑行为。",
-                    "{}区域检测到异常奔跑行为，请关注是否有其他异常情况。"
-                ]
-            },
-            "loitering": {
-                "risk_description": "检测到人员在敏感区域长时间徘徊，可能存在可疑行为。",
-                "suggested_actions": [
-                    "持续监控该人员行为",
-                    "记录停留时间和活动范围",
-                    "如行为持续异常通知安保人员",
-                    "核查该区域近期是否有安全事件"
-                ],
-                "summaries": [
-                    "在{}区域检测到人员长时间徘徊，已超过正常停留时间，存在可疑行为。",
-                    "监控系统识别到人员在{}区域逗留超过阈值，判定为异常徘徊行为。",
-                    "{}区域检测到可疑徘徊行为，人员在同一区域反复移动，请关注。"
-                ]
-            },
-            "crowd": {
-                "risk_description": "检测到大量人员聚集，可能引发踩踏或冲突风险。",
-                "suggested_actions": [
-                    "监控聚集人群的动向和情绪",
-                    "通知安保人员前往维持秩序",
-                    "检查疏散通道是否畅通",
-                    "准备人群疏导预案"
-                ],
-                "summaries": [
-                    "在{}区域检测到大量人员聚集，人数超过预警阈值，存在安全风险。",
-                    "监控系统识别到{}区域人群密度过高，已触发人群聚集告警。",
-                    "{}区域检测到异常聚集行为，大量人员正在集结，请关注秩序情况。"
-                ]
-            }
-        }
+                **completion_kwargs
+            )
+            
+            latency_ms = (time.time() - start_time) * 1000
+            
+            result_text = response.choices[0].message.content
+            logger.debug(
+                f"LLM API response received for {behavior.behavior_id} "
+                f"in {latency_ms:.2f}ms"
+            )
+            
+            parsed_data, errors = parse_semantic_analysis_response(
+                result_text,
+                behavior.risk_level,
+                behavior.behavior_name
+            )
+            
+            if parsed_data is None:
+                logger.error(f"Failed to parse LLM response: {errors}")
+                raise ValueError(f"LLM response parsing failed: {errors}")
+            
+            await self._circuit_breaker.record_success()
+            
+            result = SemanticAnalysis(
+                risk_level=RiskLevel(parsed_data.get("risk_level", behavior.risk_level)),
+                risk_description=parsed_data.get(
+                    "risk_description",
+                    f"检测到{behavior.behavior_name}行为"
+                ),
+                suggested_actions=parsed_data.get(
+                    "suggested_actions",
+                    ["请核查异常情况"]
+                ),
+                event_summary=parsed_data.get(
+                    "event_summary",
+                    f"检测到{behavior.behavior_name}行为"
+                ),
+                raw_analysis=result_text
+            )
+            
+            self._stats.record_request(
+                success=True,
+                behavior_id=behavior.behavior_id,
+                latency_ms=latency_ms,
+                used_template=False
+            )
+            
+            global_retry_stats.record_call(
+                success=True,
+                latency_ms=latency_ms
+            )
+            
+            logger.info(
+                f"LLM analysis completed for {behavior.behavior_id} "
+                f"in {latency_ms:.2f}ms, "
+                f"risk_level: {result.risk_level}"
+            )
+            
+            return result
+            
+        except Exception as e:
+            latency_ms = (time.time() - start_time) * 1000
+            
+            self._stats.record_request(
+                success=False,
+                behavior_id=behavior.behavior_id,
+                latency_ms=latency_ms,
+                used_template=False,
+                error_type=type(e).__name__
+            )
+            
+            global_retry_stats.record_call(
+                success=False,
+                latency_ms=latency_ms,
+                exception=e
+            )
+            
+            raise
     
     async def analyze_behavior(
         self,
         behavior: AbnormalBehavior,
         use_api: bool = False
     ) -> SemanticAnalysis:
-        if use_api and settings.OPENAI_API_KEY:
-            return await self._analyze_with_api(behavior)
+        request_start_time = time.time()
         
-        return await self._analyze_with_template(behavior)
-    
-    async def _analyze_with_template(self, behavior: AbnormalBehavior) -> SemanticAnalysis:
-        await asyncio.sleep(0.1)
+        is_valid, error_msg = self._validate_input(behavior)
+        if not is_valid:
+            logger.error(f"Input validation failed: {error_msg}")
+            if self._config.fallback_to_template:
+                return self._generate_from_template(behavior)
+            raise ValueError(error_msg)
         
-        template = self._behavior_templates.get(behavior.behavior_id, self._behavior_templates["running"])
+        use_api_flag = use_api and self._config.is_configured() and self._client_initialized
         
-        location = behavior.location or "监控区域"
-        person_count = len(behavior.involved_persons)
-        summary_template = random.choice(template["summaries"])
-        summary = summary_template.format(location, person_count)
-        
-        return SemanticAnalysis(
-            risk_level=behavior.risk_level,
-            risk_description=template["risk_description"],
-            suggested_actions=template["suggested_actions"],
-            event_summary=summary,
-            raw_analysis=None
+        logger.debug(
+            f"Analyzing behavior: {behavior.behavior_id}, "
+            f"use_api={use_api_flag}, "
+            f"risk_level={behavior.risk_level}"
         )
-    
-    async def _analyze_with_api(self, behavior: AbnormalBehavior) -> SemanticAnalysis:
-        try:
-            from openai import AsyncOpenAI
-            
-            if not settings.OPENAI_API_KEY:
-                return await self._analyze_with_template(behavior)
-            
-            client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
-            
-            prompt = f"""你是一个校园安全监控AI分析师。请分析以下异常行为检测结果：
-
-行为类型：{behavior.behavior_name}
-风险等级：{behavior.risk_level}
-置信度：{behavior.confidence}
-涉及人数：{len(behavior.involved_persons)}
-位置：{behavior.location or '未知'}
-行为描述：{behavior.description}
-
-请以JSON格式返回以下信息：
-{{
-    "risk_level": 1-3的整数(1低风险, 2中风险, 3高风险),
-    "risk_description": "详细的风险描述",
-    "suggested_actions": ["建议措施1", "建议措施2", "建议措施3", "建议措施4"],
-    "event_summary": "对事件的自然语言描述"
-}}
-"""
-            
-            response = await client.chat.completions.create(
-                model=settings.OPENAI_MODEL,
-                messages=[
-                    {"role": "system", "content": "你是一个专业的校园安全监控AI分析师，擅长分析监控异常行为并提供专业建议。"},
-                    {"role": "user", "content": prompt}
-                ],
-                temperature=0.7
-            )
-            
-            import json
-            result_text = response.choices[0].message.content
-            
+        
+        if use_api_flag:
             try:
-                json_start = result_text.find('{')
-                json_end = result_text.rfind('}') + 1
-                if json_start != -1 and json_end > json_start:
-                    result_json = json.loads(result_text[json_start:json_end])
-                    
-                    return SemanticAnalysis(
-                        risk_level=RiskLevel(result_json.get("risk_level", behavior.risk_level)),
-                        risk_description=result_json.get("risk_description", behavior.description),
-                        suggested_actions=result_json.get("suggested_actions", ["请核查异常情况"]),
-                        event_summary=result_json.get("event_summary", f"检测到{behavior.behavior_name}行为"),
-                        raw_analysis=result_text
-                    )
-            except json.JSONDecodeError:
-                pass
-            
-            return await self._analyze_with_template(behavior)
-            
-        except Exception as e:
-            return await self._analyze_with_template(behavior)
+                result = await self._call_api_with_retry(behavior)
+                total_time = (time.time() - request_start_time) * 1000
+                logger.debug(
+                    f"Total analysis time for {behavior.behavior_id}: "
+                    f"{total_time:.2f}ms"
+                )
+                return result
+            except Exception as e:
+                logger.error(f"API analysis failed: {e}")
+                if self._config.fallback_to_template:
+                    logger.info("Falling back to template analysis")
+                    return self._generate_from_template(behavior)
+                raise
+        
+        return self._generate_from_template(behavior)
+    
+    def get_stats(self) -> Dict[str, Any]:
+        return {
+            "service_stats": self._stats.get_summary(),
+            "rate_limiter": self._rate_limiter.get_stats(),
+            "circuit_breaker": self._circuit_breaker.get_status(),
+            "config": {
+                "model": self._config.model,
+                "timeout": self._config.timeout,
+                "max_retries": self._config.max_retries,
+                "api_configured": self._config.is_configured(),
+                "fallback_enabled": self._config.fallback_to_template
+            }
+        }
+    
+    async def get_error_stats(self, last_minutes: int = 60) -> Dict[str, Any]:
+        return await self._error_tracker.get_error_stats(last_minutes)
+    
+    def health_check(self) -> Dict[str, Any]:
+        return {
+            "healthy": self._client_initialized or self._config.fallback_to_template,
+            "client_initialized": self._client_initialized,
+            "fallback_available": self._config.fallback_to_template,
+            "stats": self.get_stats()
+        }
 
 
 llm_service = LLMService()
