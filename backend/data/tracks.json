@@ -1,0 +1,190 @@
+[
+  {
+    "track_id": "track_01fef2a835b1",
+    "person_id": "person_8f2c3d87",
+    "start_time": "2026-05-29T21:49:03.950279",
+    "end_time": null,
+    "track_points": [
+      {
+        "camera_id": "cam_005",
+        "camera_name": "摄像头5-食堂门口",
+        "location": "食堂门口",
+        "timestamp": "2026-05-29T21:49:03.950279",
+        "bounding_box": null,
+        "confidence": 1.0
+      },
+      {
+        "camera_id": "cam_003",
+        "camera_name": "摄像头3-宿舍楼下",
+        "location": "宿舍楼下",
+        "timestamp": "2026-05-29T21:49:04.004646",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_001",
+        "camera_name": "摄像头1-教学楼入口",
+        "location": "教学楼入口",
+        "timestamp": "2026-05-29T21:49:04.066955",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_002",
+        "camera_name": "摄像头2-操场",
+        "location": "操场",
+        "timestamp": "2026-05-29T21:49:04.131405",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_006",
+        "camera_name": "摄像头6-实验楼走廊",
+        "location": "实验楼走廊",
+        "timestamp": "2026-05-29T21:49:04.191596",
+        "bounding_box": null,
+        "confidence": 0.9
+      }
+    ],
+    "current_camera_id": "cam_006",
+    "status": "active",
+    "risk_score": 0.0
+  },
+  {
+    "track_id": "track_2a1860e5ad40",
+    "person_id": "person_733087da",
+    "start_time": "2026-05-29T21:49:04.193620",
+    "end_time": null,
+    "track_points": [
+      {
+        "camera_id": "cam_001",
+        "camera_name": "摄像头1-教学楼入口",
+        "location": "教学楼入口",
+        "timestamp": "2026-05-29T21:49:04.193620",
+        "bounding_box": null,
+        "confidence": 1.0
+      },
+      {
+        "camera_id": "cam_003",
+        "camera_name": "摄像头3-宿舍楼下",
+        "location": "宿舍楼下",
+        "timestamp": "2026-05-29T21:49:04.255104",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_006",
+        "camera_name": "摄像头6-实验楼走廊",
+        "location": "实验楼走廊",
+        "timestamp": "2026-05-29T21:49:04.316439",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_004",
+        "camera_name": "摄像头4-图书馆门口",
+        "location": "图书馆门口",
+        "timestamp": "2026-05-29T21:49:04.378542",
+        "bounding_box": null,
+        "confidence": 0.9
+      }
+    ],
+    "current_camera_id": "cam_004",
+    "status": "active",
+    "risk_score": 0.0
+  },
+  {
+    "track_id": "track_b13b8202d211",
+    "person_id": "person_b59fff3d",
+    "start_time": "2026-05-29T21:49:04.381942",
+    "end_time": null,
+    "track_points": [
+      {
+        "camera_id": "cam_005",
+        "camera_name": "摄像头5-食堂门口",
+        "location": "食堂门口",
+        "timestamp": "2026-05-29T21:49:04.381942",
+        "bounding_box": null,
+        "confidence": 1.0
+      },
+      {
+        "camera_id": "cam_001",
+        "camera_name": "摄像头1-教学楼入口",
+        "location": "教学楼入口",
+        "timestamp": "2026-05-29T21:49:04.439734",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_006",
+        "camera_name": "摄像头6-实验楼走廊",
+        "location": "实验楼走廊",
+        "timestamp": "2026-05-29T21:49:04.503012",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_004",
+        "camera_name": "摄像头4-图书馆门口",
+        "location": "图书馆门口",
+        "timestamp": "2026-05-29T21:49:04.566634",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_002",
+        "camera_name": "摄像头2-操场",
+        "location": "操场",
+        "timestamp": "2026-05-29T21:49:04.628338",
+        "bounding_box": null,
+        "confidence": 0.9
+      }
+    ],
+    "current_camera_id": "cam_002",
+    "status": "active",
+    "risk_score": 0.0
+  },
+  {
+    "track_id": "track_646f63725bff",
+    "person_id": "person_8af789fe",
+    "start_time": "2026-05-29T21:49:04.631453",
+    "end_time": null,
+    "track_points": [
+      {
+        "camera_id": "cam_005",
+        "camera_name": "摄像头5-食堂门口",
+        "location": "食堂门口",
+        "timestamp": "2026-05-29T21:49:04.631453",
+        "bounding_box": null,
+        "confidence": 1.0
+      },
+      {
+        "camera_id": "cam_001",
+        "camera_name": "摄像头1-教学楼入口",
+        "location": "教学楼入口",
+        "timestamp": "2026-05-29T21:49:04.689915",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_004",
+        "camera_name": "摄像头4-图书馆门口",
+        "location": "图书馆门口",
+        "timestamp": "2026-05-29T21:49:04.751854",
+        "bounding_box": null,
+        "confidence": 0.9
+      },
+      {
+        "camera_id": "cam_003",
+        "camera_name": "摄像头3-宿舍楼下",
+        "location": "宿舍楼下",
+        "timestamp": "2026-05-29T21:49:04.813180",
+        "bounding_box": null,
+        "confidence": 0.9
+      }
+    ],
+    "current_camera_id": "cam_003",
+    "status": "active",
+    "risk_score": 0.0
+  }
+]

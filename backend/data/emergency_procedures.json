@@ -1,0 +1,292 @@
+[
+  {
+    "procedure_id": "proc_690cb94b0093",
+    "name": "校园暴力事件应急预案",
+    "risk_level": 3,
+    "behavior_types": [
+      "fighting",
+      "weapon"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "立即启动应急响应",
+        "duration_minutes": 1,
+        "status": "pending"
+      },
+      {
+        "step_number": 2,
+        "action": "通知安保人员携带装备前往现场",
+        "duration_minutes": 2,
+        "status": "pending"
+      },
+      {
+        "step_number": 3,
+        "action": "通过广播系统发布安全警告",
+        "duration_minutes": 1,
+        "status": "pending"
+      },
+      {
+        "step_number": 4,
+        "action": "联系辖区派出所",
+        "duration_minutes": 3,
+        "status": "pending"
+      },
+      {
+        "step_number": 5,
+        "action": "通知医护人员待命",
+        "duration_minutes": 2,
+        "status": "pending"
+      },
+      {
+        "step_number": 6,
+        "action": "向学校领导汇报情况",
+        "duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_number": 7,
+        "action": "保护现场，保存证据",
+        "duration_minutes": 10,
+        "status": "pending"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_id": "contact_3ea181e1",
+        "name": "张保安",
+        "role": "保安队长",
+        "phone": "13800138001",
+        "email": null,
+        "department": "安保部",
+        "is_on_call": true
+      },
+      {
+        "contact_id": "contact_e3216542",
+        "name": "李主任",
+        "role": "学生处主任",
+        "phone": "13800138002",
+        "email": null,
+        "department": "学生处",
+        "is_on_call": true
+      },
+      {
+        "contact_id": "contact_3aa6e9f1",
+        "name": "王医生",
+        "role": "校医",
+        "phone": "13800138003",
+        "email": null,
+        "department": "医务室",
+        "is_on_call": true
+      },
+      {
+        "contact_id": "contact_6a92177b",
+        "name": "派出所",
+        "role": "辖区派出所",
+        "phone": "110",
+        "email": null,
+        "department": null,
+        "is_on_call": true
+      }
+    ],
+    "is_enabled": true
+  },
+  {
+    "procedure_id": "proc_2ba7e0b6e25f",
+    "name": "人群聚集事件应急预案",
+    "risk_level": 2,
+    "behavior_types": [
+      "crowd"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "启动聚集事件响应",
+        "duration_minutes": 1,
+        "status": "pending"
+      },
+      {
+        "step_number": 2,
+        "action": "通知安保人员前往现场维持秩序",
+        "duration_minutes": 2,
+        "status": "pending"
+      },
+      {
+        "step_number": 3,
+        "action": "检查疏散通道是否畅通",
+        "duration_minutes": 3,
+        "status": "pending"
+      },
+      {
+        "step_number": 4,
+        "action": "通过广播引导人群有序疏散",
+        "duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_number": 5,
+        "action": "安排人员在关键路口引导",
+        "duration_minutes": 5,
+        "status": "pending"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_id": "contact_2e7b29b9",
+        "name": "张保安",
+        "role": "保安队长",
+        "phone": "13800138001",
+        "email": null,
+        "department": "安保部",
+        "is_on_call": true
+      },
+      {
+        "contact_id": "contact_16353e7c",
+        "name": "刘老师",
+        "role": "后勤主管",
+        "phone": "13800138004",
+        "email": null,
+        "department": "后勤部",
+        "is_on_call": true
+      }
+    ],
+    "is_enabled": true
+  },
+  {
+    "procedure_id": "proc_203a6b64cf2c",
+    "name": "危险物品事件应急预案",
+    "risk_level": 3,
+    "behavior_types": [
+      "weapon"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "立即锁定嫌疑人位置",
+        "duration_minutes": 1,
+        "status": "pending"
+      },
+      {
+        "step_number": 2,
+        "action": "通知武装安保人员前往",
+        "duration_minutes": 2,
+        "status": "pending"
+      },
+      {
+        "step_number": 3,
+        "action": "通知附近人员紧急疏散",
+        "duration_minutes": 2,
+        "status": "pending"
+      },
+      {
+        "step_number": 4,
+        "action": "联系警方和排爆人员",
+        "duration_minutes": 3,
+        "status": "pending"
+      },
+      {
+        "step_number": 5,
+        "action": "建立安全警戒线",
+        "duration_minutes": 5,
+        "status": "pending"
+      },
+      {
+        "step_number": 6,
+        "action": "通知家长和学校领导",
+        "duration_minutes": 5,
+        "status": "pending"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_id": "contact_1447bbc5",
+        "name": "张保安",
+        "role": "保安队长",
+        "phone": "13800138001",
+        "email": null,
+        "department": "安保部",
+        "is_on_call": true
+      },
+      {
+        "contact_id": "contact_acf16a0d",
+        "name": "李主任",
+        "role": "学生处主任",
+        "phone": "13800138002",
+        "email": null,
+        "department": "学生处",
+        "is_on_call": true
+      },
+      {
+        "contact_id": "contact_548dcf24",
+        "name": "派出所",
+        "role": "辖区派出所",
+        "phone": "110",
+        "email": null,
+        "department": null,
+        "is_on_call": true
+      }
+    ],
+    "is_enabled": true
+  },
+  {
+    "procedure_id": "proc_7d21b9235e09",
+    "name": "违规攀爬事件应急预案",
+    "risk_level": 2,
+    "behavior_types": [
+      "climbing"
+    ],
+    "steps": [
+      {
+        "step_number": 1,
+        "action": "立即通过广播警告",
+        "duration_minutes": 1,
+        "status": "pending"
+      },
+      {
+        "step_number": 2,
+        "action": "通知安保人员前往制止",
+        "duration_minutes": 2,
+        "status": "pending"
+      },
+      {
+        "step_number": 3,
+        "action": "准备救援设备",
+        "duration_minutes": 3,
+        "status": "pending"
+      },
+      {
+        "step_number": 4,
+        "action": "通知医护人员待命",
+        "duration_minutes": 2,
+        "status": "pending"
+      },
+      {
+        "step_number": 5,
+        "action": "事后进行安全教育",
+        "duration_minutes": 10,
+        "status": "pending"
+      }
+    ],
+    "contacts": [
+      {
+        "contact_id": "contact_d8c75c16",
+        "name": "张保安",
+        "role": "保安队长",
+        "phone": "13800138001",
+        "email": null,
+        "department": "安保部",
+        "is_on_call": true
+      },
+      {
+        "contact_id": "contact_ba0c53c1",
+        "name": "王医生",
+        "role": "校医",
+        "phone": "13800138003",
+        "email": null,
+        "department": "医务室",
+        "is_on_call": true
+      }
+    ],
+    "is_enabled": true
+  }
+]

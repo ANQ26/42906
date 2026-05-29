@@ -1,0 +1,55 @@
+[
+  {
+    "response_id": "resp_8c672ac501c3",
+    "alert_id": null,
+    "procedure_id": "proc_7d21b9235e09",
+    "procedure_name": "违规攀爬事件应急预案",
+    "start_time": "2026-05-29T21:52:57.000749",
+    "end_time": "2026-05-29T21:52:58.617219",
+    "status": "completed",
+    "current_step": 5,
+    "executed_steps": [
+      {
+        "step_number": 1,
+        "action": "立即通过广播警告",
+        "start_time": "2026-05-29T21:52:57.002070",
+        "status": "completed",
+        "notes": "已执行: 立即通过广播警告"
+      },
+      {
+        "step_number": 2,
+        "action": "通知安保人员前往制止",
+        "start_time": "2026-05-29T21:52:57.391074",
+        "status": "completed",
+        "notes": "已执行: 通知安保人员前往制止"
+      },
+      {
+        "step_number": 3,
+        "action": "准备救援设备",
+        "start_time": "2026-05-29T21:52:57.747131",
+        "status": "completed",
+        "notes": "已执行: 准备救援设备"
+      },
+      {
+        "step_number": 4,
+        "action": "通知医护人员待命",
+        "start_time": "2026-05-29T21:52:57.916490",
+        "status": "completed",
+        "notes": "已执行: 通知医护人员待命"
+      },
+      {
+        "step_number": 5,
+        "action": "事后进行安全教育",
+        "start_time": "2026-05-29T21:52:58.150558",
+        "status": "completed",
+        "notes": "已执行: 事后进行安全教育"
+      }
+    ],
+    "notified_contacts": [
+      "contact_d8c75c16",
+      "contact_ba0c53c1"
+    ],
+    "operator": "管理员",
+    "notes": null
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "rule_id": "rule_e2bef6468127",
+    "name": "高危人群聚集检测",
+    "description": "当检测到操场区域聚集人数超过10人时，触发高风险告警",
+    "behavior_type": "crowd",
+    "risk_level": 3,
+    "conditions": [
+      {
+        "field": "person_count",
+        "operator": "gt",
+        "value": 10,
+        "unit": null
+      },
+      {
+        "field": "location",
+        "operator": "contains",
+        "value": "操场",
+        "unit": null
+      },
+      {
+        "field": "has_abnormal",
+        "operator": "eq",
+        "value": true,
+        "unit": null
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "alert_high_risk",
+        "parameters": {
+          "notify_security": true
+        }
+      },
+      {
+        "action_type": "push_notification",
+        "parameters": {
+          "urgency": "high"
+        }
+      }
+    ],
+    "is_enabled": true,
+    "priority": 10,
+    "created_at": "2026-05-29T21:47:09.539035",
+    "updated_at": "2026-05-29T21:47:09.539037",
+    "created_by": null
+  },
+  {
+    "rule_id": "rule_50c3088240d8",
+    "name": "夜间异常行为检测",
+    "description": "夜间(22:00-6:00)检测到任何异常行为时，提高风险等级",
+    "behavior_type": "any",
+    "risk_level": 2,
+    "conditions": [
+      {
+        "field": "time_of_day",
+        "operator": "gte",
+        "value": 22,
+        "unit": null
+      },
+      {
+        "field": "has_abnormal",
+        "operator": "eq",
+        "value": true,
+        "unit": null
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "escalate_risk",
+        "parameters": {
+          "new_level": 3
+        }
+      },
+      {
+        "action_type": "notify_night_security",
+        "parameters": {}
+      }
+    ],
+    "is_enabled": true,
+    "priority": 9,
+    "created_at": "2026-05-29T21:47:09.539271",
+    "updated_at": "2026-05-29T21:47:09.539272",
+    "created_by": null
+  },
+  {
+    "rule_id": "rule_97574449ac48",
+    "name": "高置信度斗殴检测",
+    "description": "当斗殴行为检测置信度超过0.8时，立即触发应急响应",
+    "behavior_type": "fighting",
+    "risk_level": 3,
+    "conditions": [
+      {
+        "field": "behavior_type",
+        "operator": "eq",
+        "value": "fighting",
+        "unit": null
+      },
+      {
+        "field": "confidence",
+        "operator": "gte",
+        "value": 0.8,
+        "unit": null
+      },
+      {
+        "field": "involved_persons",
+        "operator": "gte",
+        "value": 2,
+        "unit": null
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "trigger_emergency",
+        "parameters": {
+          "procedure": "校园暴力事件应急预案"
+        }
+      },
+      {
+        "action_type": "push_notification",
+        "parameters": {
+          "urgency": "critical"
+        }
+      }
+    ],
+    "is_enabled": true,
+    "priority": 10,
+    "created_at": "2026-05-29T21:47:09.539287",
+    "updated_at": "2026-05-29T21:47:09.539287",
+    "created_by": null
+  },
+  {
+    "rule_id": "rule_6a04b7b40c2d",
+    "name": "实验楼违规攀爬检测",
+    "description": "实验楼区域检测到攀爬行为时，立即通知安保",
+    "behavior_type": "climbing",
+    "risk_level": 2,
+    "conditions": [
+      {
+        "field": "behavior_type",
+        "operator": "eq",
+        "value": "climbing",
+        "unit": null
+      },
+      {
+        "field": "location",
+        "operator": "contains",
+        "value": "实验楼",
+        "unit": null
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "broadcast_warning",
+        "parameters": {
+          "location": "实验楼"
+        }
+      },
+      {
+        "action_type": "notify_security",
+        "parameters": {
+          "area": "实验楼"
+        }
+      }
+    ],
+    "is_enabled": true,
+    "priority": 7,
+    "created_at": "2026-05-29T21:47:09.539297",
+    "updated_at": "2026-05-29T21:47:09.539298",
+    "created_by": null
+  },
+  {
+    "rule_id": "rule_5b641ec6e3ef",
+    "name": "宿舍区异常徘徊预警",
+    "description": "宿舍区凌晨1-5点检测到徘徊行为时，推送警告",
+    "behavior_type": "loitering",
+    "risk_level": 1,
+    "conditions": [
+      {
+        "field": "behavior_type",
+        "operator": "eq",
+        "value": "loitering",
+        "unit": null
+      },
+      {
+        "field": "location",
+        "operator": "contains",
+        "value": "宿舍",
+        "unit": null
+      },
+      {
+        "field": "time_of_day",
+        "operator": "gte",
+        "value": 1,
+        "unit": null
+      },
+      {
+        "field": "time_of_day",
+        "operator": "lte",
+        "value": 5,
+        "unit": null
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "push_notification",
+        "parameters": {
+          "urgency": "medium"
+        }
+      },
+      {
+        "action_type": "enhanced_monitoring",
+        "parameters": {
+          "duration": 30
+        }
+      }
+    ],
+    "is_enabled": true,
+    "priority": 6,
+    "created_at": "2026-05-29T21:47:09.539309",
+    "updated_at": "2026-05-29T21:47:09.539309",
+    "created_by": null
+  },
+  {
+    "rule_id": "rule_5ec412e49d99",
+    "name": "图书馆门口异常奔跑检测",
+    "description": "图书馆门口检测到多人异常奔跑时，关注是否有紧急情况",
+    "behavior_type": "running",
+    "risk_level": 1,
+    "conditions": [
+      {
+        "field": "behavior_type",
+        "operator": "eq",
+        "value": "running",
+        "unit": null
+      },
+      {
+        "field": "location",
+        "operator": "contains",
+        "value": "图书馆",
+        "unit": null
+      },
+      {
+        "field": "person_count",
+        "operator": "gte",
+        "value": 2,
+        "unit": null
+      }
+    ],
+    "actions": [
+      {
+        "action_type": "mark_for_review",
+        "parameters": {}
+      },
+      {
+        "action_type": "push_notification",
+        "parameters": {
+          "urgency": "low"
+        }
+      }
+    ],
+    "is_enabled": true,
+    "priority": 5,
+    "created_at": "2026-05-29T21:47:09.539317",
+    "updated_at": "2026-05-29T21:47:09.539317",
+    "created_by": null
+  }
+]
