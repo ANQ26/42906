@@ -148,36 +148,41 @@
               </div>
               <span class="action-label">实时监控</span>
             </router-link>
-            
-            <router-link to="/alerts" class="action-item">
-              <div class="action-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                <el-icon :size="32"><Warning /></el-icon>
+
+            <router-link to="/tracking" class="action-item">
+              <div class="action-icon" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                <el-icon :size="32"><Position /></el-icon>
               </div>
-              <span class="action-label">告警管理</span>
+              <span class="action-label">人员追踪</span>
             </router-link>
-            
-            <router-link to="/history" class="action-item">
+
+            <router-link to="/prediction" class="action-item">
               <div class="action-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                <el-icon :size="32"><Clock /></el-icon>
+                <el-icon :size="32"><TrendCharts /></el-icon>
               </div>
-              <span class="action-label">历史记录</span>
+              <span class="action-label">风险预测</span>
             </router-link>
-            
-            <div class="action-item" @click="toggleDetection">
-              <div 
-                class="action-icon" 
-                :style="websocketStore.isDetecting 
-                  ? 'background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);' 
-                  : 'background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);'"
-              >
-                <el-icon :size="32">
-                  <component :is="websocketStore.isDetecting ? 'Pause' : 'VideoPlay'" />
-                </el-icon>
+
+            <router-link to="/emergency" class="action-item">
+              <div class="action-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <el-icon :size="32"><AlarmClock /></el-icon>
               </div>
-              <span class="action-label">
-                {{ websocketStore.isDetecting ? '停止检测' : '开始检测' }}
-              </span>
-            </div>
+              <span class="action-label">应急联动</span>
+            </router-link>
+
+            <router-link to="/rules" class="action-item">
+              <div class="action-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                <el-icon :size="32"><Setting /></el-icon>
+              </div>
+              <span class="action-label">规则配置</span>
+            </router-link>
+
+            <router-link to="/push" class="action-item">
+              <div class="action-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                <el-icon :size="32"><ChatDotRound /></el-icon>
+              </div>
+              <span class="action-label">移动推送</span>
+            </router-link>
           </div>
         </el-card>
       </el-col>
@@ -558,7 +563,7 @@ onUnmounted(() => {
 
 .quick-actions {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 

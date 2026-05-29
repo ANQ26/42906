@@ -1,0 +1,2129 @@
+[
+  {
+    "prediction_id": "pred_caf9ee33af6f",
+    "timestamp": "2026-05-29T21:51:57.634191",
+    "location": "教学楼入口",
+    "hours_ahead": 24,
+    "predicted_risk_level": 1,
+    "risk_score": 0.1906,
+    "confidence": 0.9408,
+    "predicted_behaviors": [
+      {
+        "behavior_type": "异常奔跑",
+        "probability": 0.2316,
+        "expected_hours": [],
+        "historical_frequency": 0.5,
+        "confidence": 0.75
+      },
+      {
+        "behavior_type": "人群聚集",
+        "probability": 0.2316,
+        "expected_hours": [],
+        "historical_frequency": 0.5,
+        "confidence": 0.75
+      },
+      {
+        "behavior_type": "违规攀爬",
+        "probability": 0.0159,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "异常徘徊",
+        "probability": 0.0159,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "追逐斗殴",
+        "probability": 0.0095,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "危险物品携带",
+        "probability": 0.0095,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      }
+    ],
+    "time_series_data": [
+      {
+        "hour": 0,
+        "time": "2026-05-29T21:51:57.633499",
+        "hour_of_day": 21,
+        "risk_score": 0.2612,
+        "confidence_lower": 0.2254,
+        "confidence_upper": 0.297,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 1,
+        "time": "2026-05-29T22:51:57.633499",
+        "hour_of_day": 22,
+        "risk_score": 0.2407,
+        "confidence_lower": 0.2055,
+        "confidence_upper": 0.2759,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 2,
+        "time": "2026-05-29T23:51:57.633499",
+        "hour_of_day": 23,
+        "risk_score": 0.1687,
+        "confidence_lower": 0.1341,
+        "confidence_upper": 0.2034,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 3,
+        "time": "2026-05-30T00:51:57.633499",
+        "hour_of_day": 0,
+        "risk_score": 0.0915,
+        "confidence_lower": 0.0574,
+        "confidence_upper": 0.1256,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 4,
+        "time": "2026-05-30T01:51:57.633499",
+        "hour_of_day": 1,
+        "risk_score": 0.115,
+        "confidence_lower": 0.0813,
+        "confidence_upper": 0.1486,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 5,
+        "time": "2026-05-30T02:51:57.633499",
+        "hour_of_day": 2,
+        "risk_score": 0.1169,
+        "confidence_lower": 0.0838,
+        "confidence_upper": 0.15,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 6,
+        "time": "2026-05-30T03:51:57.633499",
+        "hour_of_day": 3,
+        "risk_score": 0.1538,
+        "confidence_lower": 0.1211,
+        "confidence_upper": 0.1865,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 7,
+        "time": "2026-05-30T04:51:57.633499",
+        "hour_of_day": 4,
+        "risk_score": 0.2013,
+        "confidence_lower": 0.1691,
+        "confidence_upper": 0.2335,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 8,
+        "time": "2026-05-30T05:51:57.633499",
+        "hour_of_day": 5,
+        "risk_score": 0.1076,
+        "confidence_lower": 0.0758,
+        "confidence_upper": 0.1394,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 9,
+        "time": "2026-05-30T06:51:57.633499",
+        "hour_of_day": 6,
+        "risk_score": 0.0981,
+        "confidence_lower": 0.0667,
+        "confidence_upper": 0.1295,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 10,
+        "time": "2026-05-30T07:51:57.633499",
+        "hour_of_day": 7,
+        "risk_score": 0.1896,
+        "confidence_lower": 0.1586,
+        "confidence_upper": 0.2205,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 11,
+        "time": "2026-05-30T08:51:57.633499",
+        "hour_of_day": 8,
+        "risk_score": 0.3143,
+        "confidence_lower": 0.2837,
+        "confidence_upper": 0.3449,
+        "predicted_count": 1,
+        "contributing_factors": [
+          "早高峰时段",
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 12,
+        "time": "2026-05-30T09:51:57.633499",
+        "hour_of_day": 9,
+        "risk_score": 0.1749,
+        "confidence_lower": 0.1446,
+        "confidence_upper": 0.2051,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 13,
+        "time": "2026-05-30T10:51:57.633499",
+        "hour_of_day": 10,
+        "risk_score": 0.2209,
+        "confidence_lower": 0.191,
+        "confidence_upper": 0.2508,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 14,
+        "time": "2026-05-30T11:51:57.633499",
+        "hour_of_day": 11,
+        "risk_score": 0.1558,
+        "confidence_lower": 0.1262,
+        "confidence_upper": 0.1853,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 15,
+        "time": "2026-05-30T12:51:57.633499",
+        "hour_of_day": 12,
+        "risk_score": 0.2747,
+        "confidence_lower": 0.2455,
+        "confidence_upper": 0.3039,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 16,
+        "time": "2026-05-30T13:51:57.633499",
+        "hour_of_day": 13,
+        "risk_score": 0.2452,
+        "confidence_lower": 0.2163,
+        "confidence_upper": 0.2741,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 17,
+        "time": "2026-05-30T14:51:57.633499",
+        "hour_of_day": 14,
+        "risk_score": 0.2236,
+        "confidence_lower": 0.195,
+        "confidence_upper": 0.2522,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 18,
+        "time": "2026-05-30T15:51:57.633499",
+        "hour_of_day": 15,
+        "risk_score": 0.1775,
+        "confidence_lower": 0.1492,
+        "confidence_upper": 0.2058,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 19,
+        "time": "2026-05-30T16:51:57.633499",
+        "hour_of_day": 16,
+        "risk_score": 0.2561,
+        "confidence_lower": 0.2281,
+        "confidence_upper": 0.2841,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 20,
+        "time": "2026-05-30T17:51:57.633499",
+        "hour_of_day": 17,
+        "risk_score": 0.2416,
+        "confidence_lower": 0.2139,
+        "confidence_upper": 0.2694,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 21,
+        "time": "2026-05-30T18:51:57.633499",
+        "hour_of_day": 18,
+        "risk_score": 0.2876,
+        "confidence_lower": 0.2601,
+        "confidence_upper": 0.315,
+        "predicted_count": 1,
+        "contributing_factors": [
+          "晚高峰时段",
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 22,
+        "time": "2026-05-30T19:51:57.633499",
+        "hour_of_day": 19,
+        "risk_score": 0.1533,
+        "confidence_lower": 0.1261,
+        "confidence_upper": 0.1804,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 23,
+        "time": "2026-05-30T20:51:57.633499",
+        "hour_of_day": 20,
+        "risk_score": 0.1055,
+        "confidence_lower": 0.0786,
+        "confidence_upper": 0.1325,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "高密度区域"
+        ]
+      }
+    ],
+    "warning_message": null
+  },
+  {
+    "prediction_id": "pred_0044ac4c1772",
+    "timestamp": "2026-05-29T21:51:57.636852",
+    "location": "操场",
+    "hours_ahead": 24,
+    "predicted_risk_level": 1,
+    "risk_score": 0.2099,
+    "confidence": 0.9406,
+    "predicted_behaviors": [
+      {
+        "behavior_type": "追逐斗殴",
+        "probability": 0.2757,
+        "expected_hours": [],
+        "historical_frequency": 0.6667,
+        "confidence": 0.8
+      },
+      {
+        "behavior_type": "人群聚集",
+        "probability": 0.1875,
+        "expected_hours": [],
+        "historical_frequency": 0.3333,
+        "confidence": 0.7
+      },
+      {
+        "behavior_type": "异常奔跑",
+        "probability": 0.0794,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "异常徘徊",
+        "probability": 0.0159,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "违规攀爬",
+        "probability": 0.0095,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "危险物品携带",
+        "probability": 0.0095,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      }
+    ],
+    "time_series_data": [
+      {
+        "hour": 0,
+        "time": "2026-05-29T21:51:57.636002",
+        "hour_of_day": 21,
+        "risk_score": 0.2497,
+        "confidence_lower": 0.2139,
+        "confidence_upper": 0.2855,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 1,
+        "time": "2026-05-29T22:51:57.636002",
+        "hour_of_day": 22,
+        "risk_score": 0.2765,
+        "confidence_lower": 0.2413,
+        "confidence_upper": 0.3117,
+        "predicted_count": 1,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 2,
+        "time": "2026-05-29T23:51:57.636002",
+        "hour_of_day": 23,
+        "risk_score": 0.28,
+        "confidence_lower": 0.2454,
+        "confidence_upper": 0.3147,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 3,
+        "time": "2026-05-30T00:51:57.636002",
+        "hour_of_day": 0,
+        "risk_score": 0.1716,
+        "confidence_lower": 0.1374,
+        "confidence_upper": 0.2057,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 4,
+        "time": "2026-05-30T01:51:57.636002",
+        "hour_of_day": 1,
+        "risk_score": 0.1978,
+        "confidence_lower": 0.1641,
+        "confidence_upper": 0.2314,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 5,
+        "time": "2026-05-30T02:51:57.636002",
+        "hour_of_day": 2,
+        "risk_score": 0.1157,
+        "confidence_lower": 0.0826,
+        "confidence_upper": 0.1488,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 6,
+        "time": "2026-05-30T03:51:57.636002",
+        "hour_of_day": 3,
+        "risk_score": 0.1856,
+        "confidence_lower": 0.1529,
+        "confidence_upper": 0.2182,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 7,
+        "time": "2026-05-30T04:51:57.636002",
+        "hour_of_day": 4,
+        "risk_score": 0.0987,
+        "confidence_lower": 0.0665,
+        "confidence_upper": 0.131,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 8,
+        "time": "2026-05-30T05:51:57.636002",
+        "hour_of_day": 5,
+        "risk_score": 0.1677,
+        "confidence_lower": 0.1359,
+        "confidence_upper": 0.1995,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 9,
+        "time": "2026-05-30T06:51:57.636002",
+        "hour_of_day": 6,
+        "risk_score": 0.095,
+        "confidence_lower": 0.0636,
+        "confidence_upper": 0.1263,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 10,
+        "time": "2026-05-30T07:51:57.636002",
+        "hour_of_day": 7,
+        "risk_score": 0.1641,
+        "confidence_lower": 0.1331,
+        "confidence_upper": 0.1951,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 11,
+        "time": "2026-05-30T08:51:57.636002",
+        "hour_of_day": 8,
+        "risk_score": 0.2257,
+        "confidence_lower": 0.1951,
+        "confidence_upper": 0.2563,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "课间转换",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 12,
+        "time": "2026-05-30T09:51:57.636002",
+        "hour_of_day": 9,
+        "risk_score": 0.2598,
+        "confidence_lower": 0.2295,
+        "confidence_upper": 0.29,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 13,
+        "time": "2026-05-30T10:51:57.636002",
+        "hour_of_day": 10,
+        "risk_score": 0.3194,
+        "confidence_lower": 0.2895,
+        "confidence_upper": 0.3493,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 14,
+        "time": "2026-05-30T11:51:57.636002",
+        "hour_of_day": 11,
+        "risk_score": 0.2037,
+        "confidence_lower": 0.1741,
+        "confidence_upper": 0.2332,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 15,
+        "time": "2026-05-30T12:51:57.636002",
+        "hour_of_day": 12,
+        "risk_score": 0.2251,
+        "confidence_lower": 0.1958,
+        "confidence_upper": 0.2543,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "课间转换",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 16,
+        "time": "2026-05-30T13:51:57.636002",
+        "hour_of_day": 13,
+        "risk_score": 0.119,
+        "confidence_lower": 0.0901,
+        "confidence_upper": 0.1479,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 17,
+        "time": "2026-05-30T14:51:57.636002",
+        "hour_of_day": 14,
+        "risk_score": 0.1946,
+        "confidence_lower": 0.166,
+        "confidence_upper": 0.2232,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 18,
+        "time": "2026-05-30T15:51:57.636002",
+        "hour_of_day": 15,
+        "risk_score": 0.2611,
+        "confidence_lower": 0.2328,
+        "confidence_upper": 0.2894,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 19,
+        "time": "2026-05-30T16:51:57.636002",
+        "hour_of_day": 16,
+        "risk_score": 0.2932,
+        "confidence_lower": 0.2652,
+        "confidence_upper": 0.3212,
+        "predicted_count": 1,
+        "contributing_factors": [
+          "课间转换",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 20,
+        "time": "2026-05-30T17:51:57.636002",
+        "hour_of_day": 17,
+        "risk_score": 0.2754,
+        "confidence_lower": 0.2477,
+        "confidence_upper": 0.3031,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 21,
+        "time": "2026-05-30T18:51:57.636002",
+        "hour_of_day": 18,
+        "risk_score": 0.2738,
+        "confidence_lower": 0.2464,
+        "confidence_upper": 0.3012,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "课间转换",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 22,
+        "time": "2026-05-30T19:51:57.636002",
+        "hour_of_day": 19,
+        "risk_score": 0.2744,
+        "confidence_lower": 0.2472,
+        "confidence_upper": 0.3016,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "监控薄弱区"
+        ]
+      },
+      {
+        "hour": 23,
+        "time": "2026-05-30T20:51:57.636002",
+        "hour_of_day": 20,
+        "risk_score": 0.1104,
+        "confidence_lower": 0.0835,
+        "confidence_upper": 0.1373,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "监控薄弱区"
+        ]
+      }
+    ],
+    "warning_message": null
+  },
+  {
+    "prediction_id": "pred_4f997456f885",
+    "timestamp": "2026-05-29T21:51:57.638588",
+    "location": "宿舍楼下",
+    "hours_ahead": 24,
+    "predicted_risk_level": 1,
+    "risk_score": 0.2319,
+    "confidence": 0.941,
+    "predicted_behaviors": [
+      {
+        "behavior_type": "异常徘徊",
+        "probability": 0.2316,
+        "expected_hours": [],
+        "historical_frequency": 0.5,
+        "confidence": 0.75
+      },
+      {
+        "behavior_type": "追逐斗殴",
+        "probability": 0.1654,
+        "expected_hours": [],
+        "historical_frequency": 0.25,
+        "confidence": 0.675
+      },
+      {
+        "behavior_type": "人群聚集",
+        "probability": 0.1654,
+        "expected_hours": [],
+        "historical_frequency": 0.25,
+        "confidence": 0.675
+      },
+      {
+        "behavior_type": "异常奔跑",
+        "probability": 0.0159,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "违规攀爬",
+        "probability": 0.0095,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "危险物品携带",
+        "probability": 0.0095,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      }
+    ],
+    "time_series_data": [
+      {
+        "hour": 0,
+        "time": "2026-05-29T21:51:57.638114",
+        "hour_of_day": 21,
+        "risk_score": 0.2805,
+        "confidence_lower": 0.2447,
+        "confidence_upper": 0.3163,
+        "predicted_count": 1,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 1,
+        "time": "2026-05-29T22:51:57.638114",
+        "hour_of_day": 22,
+        "risk_score": 0.3281,
+        "confidence_lower": 0.2929,
+        "confidence_upper": 0.3633,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 2,
+        "time": "2026-05-29T23:51:57.638114",
+        "hour_of_day": 23,
+        "risk_score": 0.3015,
+        "confidence_lower": 0.2668,
+        "confidence_upper": 0.3361,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 3,
+        "time": "2026-05-30T00:51:57.638114",
+        "hour_of_day": 0,
+        "risk_score": 0.1605,
+        "confidence_lower": 0.1264,
+        "confidence_upper": 0.1947,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 4,
+        "time": "2026-05-30T01:51:57.638114",
+        "hour_of_day": 1,
+        "risk_score": 0.1622,
+        "confidence_lower": 0.1286,
+        "confidence_upper": 0.1958,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 5,
+        "time": "2026-05-30T02:51:57.638114",
+        "hour_of_day": 2,
+        "risk_score": 0.2113,
+        "confidence_lower": 0.1782,
+        "confidence_upper": 0.2444,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 6,
+        "time": "2026-05-30T03:51:57.638114",
+        "hour_of_day": 3,
+        "risk_score": 0.2451,
+        "confidence_lower": 0.2125,
+        "confidence_upper": 0.2778,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 7,
+        "time": "2026-05-30T04:51:57.638114",
+        "hour_of_day": 4,
+        "risk_score": 0.1998,
+        "confidence_lower": 0.1676,
+        "confidence_upper": 0.232,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 8,
+        "time": "2026-05-30T05:51:57.638114",
+        "hour_of_day": 5,
+        "risk_score": 0.1985,
+        "confidence_lower": 0.1667,
+        "confidence_upper": 0.2303,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 9,
+        "time": "2026-05-30T06:51:57.638114",
+        "hour_of_day": 6,
+        "risk_score": 0.1539,
+        "confidence_lower": 0.1225,
+        "confidence_upper": 0.1853,
+        "predicted_count": 0,
+        "contributing_factors": []
+      },
+      {
+        "hour": 10,
+        "time": "2026-05-30T07:51:57.638114",
+        "hour_of_day": 7,
+        "risk_score": 0.2529,
+        "confidence_lower": 0.2219,
+        "confidence_upper": 0.2839,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段"
+        ]
+      },
+      {
+        "hour": 11,
+        "time": "2026-05-30T08:51:57.638114",
+        "hour_of_day": 8,
+        "risk_score": 0.2982,
+        "confidence_lower": 0.2676,
+        "confidence_upper": 0.3288,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 12,
+        "time": "2026-05-30T09:51:57.638114",
+        "hour_of_day": 9,
+        "risk_score": 0.2432,
+        "confidence_lower": 0.2129,
+        "confidence_upper": 0.2734,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段"
+        ]
+      },
+      {
+        "hour": 13,
+        "time": "2026-05-30T10:51:57.638114",
+        "hour_of_day": 10,
+        "risk_score": 0.2579,
+        "confidence_lower": 0.228,
+        "confidence_upper": 0.2877,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 14,
+        "time": "2026-05-30T11:51:57.638114",
+        "hour_of_day": 11,
+        "risk_score": 0.1596,
+        "confidence_lower": 0.1301,
+        "confidence_upper": 0.1892,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段"
+        ]
+      },
+      {
+        "hour": 15,
+        "time": "2026-05-30T12:51:57.638114",
+        "hour_of_day": 12,
+        "risk_score": 0.3117,
+        "confidence_lower": 0.2825,
+        "confidence_upper": 0.3409,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 16,
+        "time": "2026-05-30T13:51:57.638114",
+        "hour_of_day": 13,
+        "risk_score": 0.2473,
+        "confidence_lower": 0.2184,
+        "confidence_upper": 0.2762,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段"
+        ]
+      },
+      {
+        "hour": 17,
+        "time": "2026-05-30T14:51:57.638114",
+        "hour_of_day": 14,
+        "risk_score": 0.2398,
+        "confidence_lower": 0.2112,
+        "confidence_upper": 0.2684,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 18,
+        "time": "2026-05-30T15:51:57.638114",
+        "hour_of_day": 15,
+        "risk_score": 0.2212,
+        "confidence_lower": 0.1929,
+        "confidence_upper": 0.2494,
+        "predicted_count": 0,
+        "contributing_factors": []
+      },
+      {
+        "hour": 19,
+        "time": "2026-05-30T16:51:57.638114",
+        "hour_of_day": 16,
+        "risk_score": 0.2414,
+        "confidence_lower": 0.2134,
+        "confidence_upper": 0.2694,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 20,
+        "time": "2026-05-30T17:51:57.638114",
+        "hour_of_day": 17,
+        "risk_score": 0.1561,
+        "confidence_lower": 0.1284,
+        "confidence_upper": 0.1838,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段"
+        ]
+      },
+      {
+        "hour": 21,
+        "time": "2026-05-30T18:51:57.638114",
+        "hour_of_day": 18,
+        "risk_score": 0.3391,
+        "confidence_lower": 0.3117,
+        "confidence_upper": 0.3665,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 22,
+        "time": "2026-05-30T19:51:57.638114",
+        "hour_of_day": 19,
+        "risk_score": 0.2531,
+        "confidence_lower": 0.2259,
+        "confidence_upper": 0.2802,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段"
+        ]
+      },
+      {
+        "hour": 23,
+        "time": "2026-05-30T20:51:57.638114",
+        "hour_of_day": 20,
+        "risk_score": 0.1032,
+        "confidence_lower": 0.0763,
+        "confidence_upper": 0.1301,
+        "predicted_count": 0,
+        "contributing_factors": []
+      }
+    ],
+    "warning_message": null
+  },
+  {
+    "prediction_id": "pred_1ed5b37bce27",
+    "timestamp": "2026-05-29T21:51:57.640717",
+    "location": "图书馆门口",
+    "hours_ahead": 24,
+    "predicted_risk_level": 1,
+    "risk_score": 0.1229,
+    "confidence": 0.9419,
+    "predicted_behaviors": [
+      {
+        "behavior_type": "人群聚集",
+        "probability": 0.4434,
+        "expected_hours": [],
+        "historical_frequency": 1.0,
+        "confidence": 0.9
+      },
+      {
+        "behavior_type": "异常徘徊",
+        "probability": 0.1787,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "异常奔跑",
+        "probability": 0.0286,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "追逐斗殴",
+        "probability": 0.0172,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "违规攀爬",
+        "probability": 0.0172,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "危险物品携带",
+        "probability": 0.0172,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      }
+    ],
+    "time_series_data": [
+      {
+        "hour": 0,
+        "time": "2026-05-29T21:51:57.640205",
+        "hour_of_day": 21,
+        "risk_score": 0.2136,
+        "confidence_lower": 0.1778,
+        "confidence_upper": 0.2494,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 1,
+        "time": "2026-05-29T22:51:57.640205",
+        "hour_of_day": 22,
+        "risk_score": 0.2105,
+        "confidence_lower": 0.1753,
+        "confidence_upper": 0.2457,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 2,
+        "time": "2026-05-29T23:51:57.640205",
+        "hour_of_day": 23,
+        "risk_score": 0.1529,
+        "confidence_lower": 0.1183,
+        "confidence_upper": 0.1876,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 3,
+        "time": "2026-05-30T00:51:57.640205",
+        "hour_of_day": 0,
+        "risk_score": 0.0928,
+        "confidence_lower": 0.0587,
+        "confidence_upper": 0.127,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 4,
+        "time": "2026-05-30T01:51:57.640205",
+        "hour_of_day": 1,
+        "risk_score": 0.0915,
+        "confidence_lower": 0.0579,
+        "confidence_upper": 0.1252,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 5,
+        "time": "2026-05-30T02:51:57.640205",
+        "hour_of_day": 2,
+        "risk_score": 0.088,
+        "confidence_lower": 0.0548,
+        "confidence_upper": 0.1211,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 6,
+        "time": "2026-05-30T03:51:57.640205",
+        "hour_of_day": 3,
+        "risk_score": 0.0756,
+        "confidence_lower": 0.0429,
+        "confidence_upper": 0.1083,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 7,
+        "time": "2026-05-30T04:51:57.640205",
+        "hour_of_day": 4,
+        "risk_score": 0.0674,
+        "confidence_lower": 0.0351,
+        "confidence_upper": 0.0996,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 8,
+        "time": "2026-05-30T05:51:57.640205",
+        "hour_of_day": 5,
+        "risk_score": 0.1096,
+        "confidence_lower": 0.0778,
+        "confidence_upper": 0.1414,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 9,
+        "time": "2026-05-30T06:51:57.640205",
+        "hour_of_day": 6,
+        "risk_score": 0.0764,
+        "confidence_lower": 0.045,
+        "confidence_upper": 0.1078,
+        "predicted_count": 0,
+        "contributing_factors": []
+      },
+      {
+        "hour": 10,
+        "time": "2026-05-30T07:51:57.640205",
+        "hour_of_day": 7,
+        "risk_score": 0.108,
+        "confidence_lower": 0.077,
+        "confidence_upper": 0.139,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段"
+        ]
+      },
+      {
+        "hour": 11,
+        "time": "2026-05-30T08:51:57.640205",
+        "hour_of_day": 8,
+        "risk_score": 0.2078,
+        "confidence_lower": 0.1771,
+        "confidence_upper": 0.2384,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 12,
+        "time": "2026-05-30T09:51:57.640205",
+        "hour_of_day": 9,
+        "risk_score": 0.1038,
+        "confidence_lower": 0.0736,
+        "confidence_upper": 0.1341,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段"
+        ]
+      },
+      {
+        "hour": 13,
+        "time": "2026-05-30T10:51:57.640205",
+        "hour_of_day": 10,
+        "risk_score": 0.1137,
+        "confidence_lower": 0.0838,
+        "confidence_upper": 0.1436,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 14,
+        "time": "2026-05-30T11:51:57.640205",
+        "hour_of_day": 11,
+        "risk_score": 0.1101,
+        "confidence_lower": 0.0805,
+        "confidence_upper": 0.1396,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段"
+        ]
+      },
+      {
+        "hour": 15,
+        "time": "2026-05-30T12:51:57.640205",
+        "hour_of_day": 12,
+        "risk_score": 0.1939,
+        "confidence_lower": 0.1647,
+        "confidence_upper": 0.2232,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 16,
+        "time": "2026-05-30T13:51:57.640205",
+        "hour_of_day": 13,
+        "risk_score": 0.0974,
+        "confidence_lower": 0.0685,
+        "confidence_upper": 0.1263,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段"
+        ]
+      },
+      {
+        "hour": 17,
+        "time": "2026-05-30T14:51:57.640205",
+        "hour_of_day": 14,
+        "risk_score": 0.1164,
+        "confidence_lower": 0.0878,
+        "confidence_upper": 0.145,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 18,
+        "time": "2026-05-30T15:51:57.640205",
+        "hour_of_day": 15,
+        "risk_score": 0.089,
+        "confidence_lower": 0.0607,
+        "confidence_upper": 0.1173,
+        "predicted_count": 0,
+        "contributing_factors": []
+      },
+      {
+        "hour": 19,
+        "time": "2026-05-30T16:51:57.640205",
+        "hour_of_day": 16,
+        "risk_score": 0.157,
+        "confidence_lower": 0.129,
+        "confidence_upper": 0.185,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 20,
+        "time": "2026-05-30T17:51:57.640205",
+        "hour_of_day": 17,
+        "risk_score": 0.1126,
+        "confidence_lower": 0.0848,
+        "confidence_upper": 0.1403,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段"
+        ]
+      },
+      {
+        "hour": 21,
+        "time": "2026-05-30T18:51:57.640205",
+        "hour_of_day": 18,
+        "risk_score": 0.1709,
+        "confidence_lower": 0.1435,
+        "confidence_upper": 0.1983,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 22,
+        "time": "2026-05-30T19:51:57.640205",
+        "hour_of_day": 19,
+        "risk_score": 0.1002,
+        "confidence_lower": 0.073,
+        "confidence_upper": 0.1273,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段"
+        ]
+      },
+      {
+        "hour": 23,
+        "time": "2026-05-30T20:51:57.640205",
+        "hour_of_day": 20,
+        "risk_score": 0.0904,
+        "confidence_lower": 0.0635,
+        "confidence_upper": 0.1173,
+        "predicted_count": 0,
+        "contributing_factors": []
+      }
+    ],
+    "warning_message": null
+  },
+  {
+    "prediction_id": "pred_b9873ac8d4b8",
+    "timestamp": "2026-05-29T21:51:57.642953",
+    "location": "食堂门口",
+    "hours_ahead": 24,
+    "predicted_risk_level": 2,
+    "risk_score": 0.2476,
+    "confidence": 0.94,
+    "predicted_behaviors": [
+      {
+        "behavior_type": "追逐斗殴",
+        "probability": 0.2669,
+        "expected_hours": [],
+        "historical_frequency": 0.3333,
+        "confidence": 0.7
+      },
+      {
+        "behavior_type": "异常奔跑",
+        "probability": 0.2669,
+        "expected_hours": [],
+        "historical_frequency": 0.3333,
+        "confidence": 0.7
+      },
+      {
+        "behavior_type": "人群聚集",
+        "probability": 0.2669,
+        "expected_hours": [],
+        "historical_frequency": 0.3333,
+        "confidence": 0.7
+      },
+      {
+        "behavior_type": "异常徘徊",
+        "probability": 0.0286,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "违规攀爬",
+        "probability": 0.0172,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "危险物品携带",
+        "probability": 0.0172,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      }
+    ],
+    "time_series_data": [
+      {
+        "hour": 0,
+        "time": "2026-05-29T21:51:57.642424",
+        "hour_of_day": 21,
+        "risk_score": 0.2405,
+        "confidence_lower": 0.2047,
+        "confidence_upper": 0.2762,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 1,
+        "time": "2026-05-29T22:51:57.642424",
+        "hour_of_day": 22,
+        "risk_score": 0.2438,
+        "confidence_lower": 0.2086,
+        "confidence_upper": 0.279,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 2,
+        "time": "2026-05-29T23:51:57.642424",
+        "hour_of_day": 23,
+        "risk_score": 0.2337,
+        "confidence_lower": 0.1991,
+        "confidence_upper": 0.2684,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 3,
+        "time": "2026-05-30T00:51:57.642424",
+        "hour_of_day": 0,
+        "risk_score": 0.1925,
+        "confidence_lower": 0.1584,
+        "confidence_upper": 0.2266,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 4,
+        "time": "2026-05-30T01:51:57.642424",
+        "hour_of_day": 1,
+        "risk_score": 0.1553,
+        "confidence_lower": 0.1217,
+        "confidence_upper": 0.1889,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 5,
+        "time": "2026-05-30T02:51:57.642424",
+        "hour_of_day": 2,
+        "risk_score": 0.1831,
+        "confidence_lower": 0.1499,
+        "confidence_upper": 0.2162,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 6,
+        "time": "2026-05-30T03:51:57.642424",
+        "hour_of_day": 3,
+        "risk_score": 0.163,
+        "confidence_lower": 0.1303,
+        "confidence_upper": 0.1956,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 7,
+        "time": "2026-05-30T04:51:57.642424",
+        "hour_of_day": 4,
+        "risk_score": 0.1743,
+        "confidence_lower": 0.1421,
+        "confidence_upper": 0.2066,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 8,
+        "time": "2026-05-30T05:51:57.642424",
+        "hour_of_day": 5,
+        "risk_score": 0.221,
+        "confidence_lower": 0.1892,
+        "confidence_upper": 0.2528,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 9,
+        "time": "2026-05-30T06:51:57.642424",
+        "hour_of_day": 6,
+        "risk_score": 0.1897,
+        "confidence_lower": 0.1583,
+        "confidence_upper": 0.2211,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 10,
+        "time": "2026-05-30T07:51:57.642424",
+        "hour_of_day": 7,
+        "risk_score": 0.3534,
+        "confidence_lower": 0.3224,
+        "confidence_upper": 0.3844,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 11,
+        "time": "2026-05-30T08:51:57.642424",
+        "hour_of_day": 8,
+        "risk_score": 0.3494,
+        "confidence_lower": 0.3188,
+        "confidence_upper": 0.38,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 12,
+        "time": "2026-05-30T09:51:57.642424",
+        "hour_of_day": 9,
+        "risk_score": 0.1758,
+        "confidence_lower": 0.1456,
+        "confidence_upper": 0.2061,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 13,
+        "time": "2026-05-30T10:51:57.642424",
+        "hour_of_day": 10,
+        "risk_score": 0.289,
+        "confidence_lower": 0.2591,
+        "confidence_upper": 0.3188,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 14,
+        "time": "2026-05-30T11:51:57.642424",
+        "hour_of_day": 11,
+        "risk_score": 0.3449,
+        "confidence_lower": 0.3153,
+        "confidence_upper": 0.3744,
+        "predicted_count": 1,
+        "contributing_factors": [
+          "午间就餐时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 15,
+        "time": "2026-05-30T12:51:57.642424",
+        "hour_of_day": 12,
+        "risk_score": 0.3829,
+        "confidence_lower": 0.3537,
+        "confidence_upper": 0.4121,
+        "predicted_count": 1,
+        "contributing_factors": [
+          "午间就餐时段",
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 16,
+        "time": "2026-05-30T13:51:57.642424",
+        "hour_of_day": 13,
+        "risk_score": 0.2035,
+        "confidence_lower": 0.1746,
+        "confidence_upper": 0.2324,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 17,
+        "time": "2026-05-30T14:51:57.642424",
+        "hour_of_day": 14,
+        "risk_score": 0.2355,
+        "confidence_lower": 0.207,
+        "confidence_upper": 0.2641,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 18,
+        "time": "2026-05-30T15:51:57.642424",
+        "hour_of_day": 15,
+        "risk_score": 0.1934,
+        "confidence_lower": 0.1651,
+        "confidence_upper": 0.2217,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 19,
+        "time": "2026-05-30T16:51:57.642424",
+        "hour_of_day": 16,
+        "risk_score": 0.2203,
+        "confidence_lower": 0.1923,
+        "confidence_upper": 0.2483,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 20,
+        "time": "2026-05-30T17:51:57.642424",
+        "hour_of_day": 17,
+        "risk_score": 0.33,
+        "confidence_lower": 0.3023,
+        "confidence_upper": 0.3577,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 21,
+        "time": "2026-05-30T18:51:57.642424",
+        "hour_of_day": 18,
+        "risk_score": 0.4311,
+        "confidence_lower": 0.4037,
+        "confidence_upper": 0.4586,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "课间转换",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 22,
+        "time": "2026-05-30T19:51:57.642424",
+        "hour_of_day": 19,
+        "risk_score": 0.2507,
+        "confidence_lower": 0.2235,
+        "confidence_upper": 0.2779,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "高密度区域"
+        ]
+      },
+      {
+        "hour": 23,
+        "time": "2026-05-30T20:51:57.642424",
+        "hour_of_day": 20,
+        "risk_score": 0.186,
+        "confidence_lower": 0.1591,
+        "confidence_upper": 0.2129,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "高密度区域"
+        ]
+      }
+    ],
+    "warning_message": "【中风险提醒】未来24小时内，食堂门口区域行为发生概率有所上升，关注时段：18:00、12:00、7:00。请保持关注并适当增加巡查频次。"
+  },
+  {
+    "prediction_id": "pred_ac4f8b6c95cc",
+    "timestamp": "2026-05-29T21:51:57.645621",
+    "location": "实验楼走廊",
+    "hours_ahead": 24,
+    "predicted_risk_level": 1,
+    "risk_score": 0.1471,
+    "confidence": 0.9419,
+    "predicted_behaviors": [
+      {
+        "behavior_type": "违规攀爬",
+        "probability": 0.3309,
+        "expected_hours": [],
+        "historical_frequency": 0.5,
+        "confidence": 0.75
+      },
+      {
+        "behavior_type": "异常徘徊",
+        "probability": 0.1985,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "异常奔跑",
+        "probability": 0.172,
+        "expected_hours": [],
+        "historical_frequency": 0.5,
+        "confidence": 0.75
+      },
+      {
+        "behavior_type": "追逐斗殴",
+        "probability": 0.0064,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "危险物品携带",
+        "probability": 0.0038,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      },
+      {
+        "behavior_type": "人群聚集",
+        "probability": 0.0038,
+        "expected_hours": [],
+        "historical_frequency": 0.0,
+        "confidence": 0.6
+      }
+    ],
+    "time_series_data": [
+      {
+        "hour": 0,
+        "time": "2026-05-29T21:51:57.645040",
+        "hour_of_day": 21,
+        "risk_score": 0.2151,
+        "confidence_lower": 0.1793,
+        "confidence_upper": 0.2508,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 1,
+        "time": "2026-05-29T22:51:57.645040",
+        "hour_of_day": 22,
+        "risk_score": 0.1671,
+        "confidence_lower": 0.1319,
+        "confidence_upper": 0.2024,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 2,
+        "time": "2026-05-29T23:51:57.645040",
+        "hour_of_day": 23,
+        "risk_score": 0.1595,
+        "confidence_lower": 0.1249,
+        "confidence_upper": 0.1941,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 3,
+        "time": "2026-05-30T00:51:57.645040",
+        "hour_of_day": 0,
+        "risk_score": 0.1157,
+        "confidence_lower": 0.0816,
+        "confidence_upper": 0.1498,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 4,
+        "time": "2026-05-30T01:51:57.645040",
+        "hour_of_day": 1,
+        "risk_score": 0.1147,
+        "confidence_lower": 0.081,
+        "confidence_upper": 0.1483,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 5,
+        "time": "2026-05-30T02:51:57.645040",
+        "hour_of_day": 2,
+        "risk_score": 0.1101,
+        "confidence_lower": 0.077,
+        "confidence_upper": 0.1433,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 6,
+        "time": "2026-05-30T03:51:57.645040",
+        "hour_of_day": 3,
+        "risk_score": 0.1086,
+        "confidence_lower": 0.0759,
+        "confidence_upper": 0.1412,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 7,
+        "time": "2026-05-30T04:51:57.645040",
+        "hour_of_day": 4,
+        "risk_score": 0.0979,
+        "confidence_lower": 0.0657,
+        "confidence_upper": 0.1301,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 8,
+        "time": "2026-05-30T05:51:57.645040",
+        "hour_of_day": 5,
+        "risk_score": 0.1092,
+        "confidence_lower": 0.0775,
+        "confidence_upper": 0.141,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "夜间时段"
+        ]
+      },
+      {
+        "hour": 9,
+        "time": "2026-05-30T06:51:57.645040",
+        "hour_of_day": 6,
+        "risk_score": 0.1011,
+        "confidence_lower": 0.0697,
+        "confidence_upper": 0.1325,
+        "predicted_count": 0,
+        "contributing_factors": []
+      },
+      {
+        "hour": 10,
+        "time": "2026-05-30T07:51:57.645040",
+        "hour_of_day": 7,
+        "risk_score": 0.1152,
+        "confidence_lower": 0.0842,
+        "confidence_upper": 0.1462,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段"
+        ]
+      },
+      {
+        "hour": 11,
+        "time": "2026-05-30T08:51:57.645040",
+        "hour_of_day": 8,
+        "risk_score": 0.2095,
+        "confidence_lower": 0.1789,
+        "confidence_upper": 0.2401,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 12,
+        "time": "2026-05-30T09:51:57.645040",
+        "hour_of_day": 9,
+        "risk_score": 0.1926,
+        "confidence_lower": 0.1624,
+        "confidence_upper": 0.2229,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "早高峰时段"
+        ]
+      },
+      {
+        "hour": 13,
+        "time": "2026-05-30T10:51:57.645040",
+        "hour_of_day": 10,
+        "risk_score": 0.1855,
+        "confidence_lower": 0.1557,
+        "confidence_upper": 0.2154,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 14,
+        "time": "2026-05-30T11:51:57.645040",
+        "hour_of_day": 11,
+        "risk_score": 0.1548,
+        "confidence_lower": 0.1252,
+        "confidence_upper": 0.1843,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段"
+        ]
+      },
+      {
+        "hour": 15,
+        "time": "2026-05-30T12:51:57.645040",
+        "hour_of_day": 12,
+        "risk_score": 0.1983,
+        "confidence_lower": 0.169,
+        "confidence_upper": 0.2275,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 16,
+        "time": "2026-05-30T13:51:57.645040",
+        "hour_of_day": 13,
+        "risk_score": 0.104,
+        "confidence_lower": 0.0751,
+        "confidence_upper": 0.1329,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "午间就餐时段"
+        ]
+      },
+      {
+        "hour": 17,
+        "time": "2026-05-30T14:51:57.645040",
+        "hour_of_day": 14,
+        "risk_score": 0.2087,
+        "confidence_lower": 0.1801,
+        "confidence_upper": 0.2373,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 18,
+        "time": "2026-05-30T15:51:57.645040",
+        "hour_of_day": 15,
+        "risk_score": 0.1717,
+        "confidence_lower": 0.1434,
+        "confidence_upper": 0.2,
+        "predicted_count": 0,
+        "contributing_factors": []
+      },
+      {
+        "hour": 19,
+        "time": "2026-05-30T16:51:57.645040",
+        "hour_of_day": 16,
+        "risk_score": 0.2111,
+        "confidence_lower": 0.1831,
+        "confidence_upper": 0.2391,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 20,
+        "time": "2026-05-30T17:51:57.645040",
+        "hour_of_day": 17,
+        "risk_score": 0.1046,
+        "confidence_lower": 0.0768,
+        "confidence_upper": 0.1323,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段"
+        ]
+      },
+      {
+        "hour": 21,
+        "time": "2026-05-30T18:51:57.645040",
+        "hour_of_day": 18,
+        "risk_score": 0.1689,
+        "confidence_lower": 0.1415,
+        "confidence_upper": 0.1963,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段",
+          "课间转换"
+        ]
+      },
+      {
+        "hour": 22,
+        "time": "2026-05-30T19:51:57.645040",
+        "hour_of_day": 19,
+        "risk_score": 0.096,
+        "confidence_lower": 0.0688,
+        "confidence_upper": 0.1232,
+        "predicted_count": 0,
+        "contributing_factors": [
+          "晚高峰时段"
+        ]
+      },
+      {
+        "hour": 23,
+        "time": "2026-05-30T20:51:57.645040",
+        "hour_of_day": 20,
+        "risk_score": 0.1116,
+        "confidence_lower": 0.0847,
+        "confidence_upper": 0.1385,
+        "predicted_count": 0,
+        "contributing_factors": []
+      }
+    ],
+    "warning_message": null
+  }
+]

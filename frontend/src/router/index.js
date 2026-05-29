@@ -28,6 +28,36 @@ const routes = [
     name: 'History',
     component: () => import('@/views/History.vue'),
     meta: { title: '历史记录' }
+  },
+  {
+    path: '/tracking',
+    name: 'Tracking',
+    component: () => import('@/views/Tracking.vue'),
+    meta: { title: '人员追踪' }
+  },
+  {
+    path: '/prediction',
+    name: 'Prediction',
+    component: () => import('@/views/Prediction.vue'),
+    meta: { title: '时序预测' }
+  },
+  {
+    path: '/emergency',
+    name: 'Emergency',
+    component: () => import('@/views/Emergency.vue'),
+    meta: { title: '应急联动' }
+  },
+  {
+    path: '/rules',
+    name: 'Rules',
+    component: () => import('@/views/Rules.vue'),
+    meta: { title: '规则配置' }
+  },
+  {
+    path: '/push',
+    name: 'Push',
+    component: () => import('@/views/Push.vue'),
+    meta: { title: '移动推送' }
   }
 ]
 

@@ -21,6 +21,14 @@ class Settings(BaseSettings):
     DATA_DIR: Path = Path(__file__).parent.parent.parent / "data"
     ALERTS_FILE: Path = DATA_DIR / "alerts.json"
     EVENTS_FILE: Path = DATA_DIR / "events.json"
+    CAMERAS_FILE: Path = DATA_DIR / "cameras.json"
+    TRACKS_FILE: Path = DATA_DIR / "tracks.json"
+    PREDICTIONS_FILE: Path = DATA_DIR / "predictions.json"
+    RULES_FILE: Path = DATA_DIR / "rules.json"
+    EMERGENCY_PROCEDURES_FILE: Path = DATA_DIR / "emergency_procedures.json"
+    EMERGENCY_RESPONSES_FILE: Path = DATA_DIR / "emergency_responses.json"
+    PUSH_DEVICES_FILE: Path = DATA_DIR / "push_devices.json"
+    PUSH_RECORDS_FILE: Path = DATA_DIR / "push_records.json"
     
     DETECTION_FRAME_RATE: int = 5
     DETECTION_CONFIDENCE_THRESHOLD: float = 0.5
@@ -49,6 +57,29 @@ class Settings(BaseSettings):
     RATE_LIMIT_PER_HOUR: int = 1000
     
     ALERT_COOLDOWN_SECONDS: int = 60
+    
+    CAMERAS: List[dict] = [
+        {"camera_id": "cam_001", "name": "摄像头1-教学楼入口", "location": "教学楼入口", "latitude": 39.9042, "longitude": 116.4074, "coverage_area": "教学楼A座正门区域", "is_active": True},
+        {"camera_id": "cam_002", "name": "摄像头2-操场", "location": "操场", "latitude": 39.9045, "longitude": 116.4080, "coverage_area": "操场跑道及草坪区域", "is_active": True},
+        {"camera_id": "cam_003", "name": "摄像头3-宿舍楼下", "location": "宿舍楼下", "latitude": 39.9038, "longitude": 116.4068, "coverage_area": "学生宿舍1号楼入口", "is_active": True},
+        {"camera_id": "cam_004", "name": "摄像头4-图书馆门口", "location": "图书馆门口", "latitude": 39.9050, "longitude": 116.4065, "coverage_area": "图书馆正门及广场", "is_active": True},
+        {"camera_id": "cam_005", "name": "摄像头5-食堂门口", "location": "食堂门口", "latitude": 39.9040, "longitude": 116.4085, "coverage_area": "学生食堂入口", "is_active": True},
+        {"camera_id": "cam_006", "name": "摄像头6-实验楼走廊", "location": "实验楼走廊", "latitude": 39.9035, "longitude": 116.4078, "coverage_area": "实验楼2楼走廊", "is_active": True},
+    ]
+    
+    TRACKING_REID_THRESHOLD: float = 0.75
+    TRACKING_MAX_HISTORY_HOURS: int = 24
+    
+    PREDICTION_MODEL_TYPE: str = "arima"
+    PREDICTION_DEFAULT_HOURS_AHEAD: int = 24
+    PREDICTION_HIGH_RISK_THRESHOLD: float = 0.7
+    
+    EMERGENCY_AUTO_TRIGGER_RISK_LEVEL: int = 3
+    
+    PUSH_SERVICE_ENABLED: bool = True
+    PUSH_MAX_RETRIES: int = 3
+    
+    RULE_ENGINE_ENABLED: bool = True
     
     class Config:
         env_file = ".env"

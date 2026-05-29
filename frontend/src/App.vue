@@ -36,6 +36,31 @@
               <el-icon><Clock /></el-icon>
               <span>历史记录</span>
             </el-menu-item>
+
+            <el-menu-item index="/tracking">
+              <el-icon><Position /></el-icon>
+              <span>人员追踪</span>
+            </el-menu-item>
+
+            <el-menu-item index="/prediction">
+              <el-icon><TrendCharts /></el-icon>
+              <span>时序预测</span>
+            </el-menu-item>
+
+            <el-menu-item index="/emergency">
+              <el-icon><AlarmClock /></el-icon>
+              <span>应急联动</span>
+            </el-menu-item>
+
+            <el-menu-item index="/rules">
+              <el-icon><Setting /></el-icon>
+              <span>规则配置</span>
+            </el-menu-item>
+
+            <el-menu-item index="/push">
+              <el-icon><ChatDotRound /></el-icon>
+              <span>移动推送</span>
+            </el-menu-item>
           </el-menu>
         </el-aside>
         
@@ -56,6 +81,18 @@ import { useAlertStore } from '@/stores/alert'
 import { useWebSocketStore } from '@/stores/websocket'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import AlertNotification from '@/components/AlertNotification.vue'
+import {
+  VideoCamera,
+  DataAnalysis,
+  Monitor,
+  Warning,
+  Clock,
+  Position,
+  TrendCharts,
+  AlarmClock,
+  Setting,
+  ChatDotRound
+} from '@element-plus/icons-vue'
 
 const route = useRoute()
 const alertStore = useAlertStore()
